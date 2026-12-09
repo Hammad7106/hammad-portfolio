@@ -3,6 +3,32 @@
 import Card from "@/components/ui/Card";
 import type { ExperienceEntry } from "@/types";
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function parseMonth(value: string) {
+  const [year, month] = value.split("-").map(Number);
+  return { year, month };
+}
+
+function formatMonth(value: string) {
+  const { year, month } = parseMonth(value);
+  return `${MONTHS[month - 1]} ${year}`;
+}
+
+// Counts both the start and end month, the same way LinkedIn does.
+function formatDuration(startDate: string, endDate?: string) {
+  const start = parseMonth(startDate);
+  const now = new Date();
+  const end = endDate ? parseMonth(endDate) : { year: now.getFullYear(), month: now.getMonth() + 1 };
+  const total = (end.year - start.year) * 12 + (end.month - start.month) + 1;
+  const years = Math.floor(total / 12);
+  const months = total % 12;
+  const parts = [];
+  if (years) parts.push(`${years} ${years === 1 ? "yr" : "yrs"}`);
+  if (months) parts.push(`${months} ${months === 1 ? "mo" : "mos"}`);
+  return parts.join(" ");
+}
+
 interface ExperienceCardProps {
   experience: ExperienceEntry;
   index: number;
@@ -21,8 +47,14 @@ export default function ExperienceCard({ experience, index }: ExperienceCardProp
           <p className="mt-3 text-base text-[color:var(--foreground)]">
             {experience.title}
           </p>
+          <p className="mt-1 text-sm text-[color:var(--muted-foreground)]">
+            {experience.employmentType} · {experience.location}
+          </p>
           <p className="mt-5 text-xs font-semibold uppercase tracking-[0.28em] text-neutral-500">
-            {experience.dateRange}
+            {formatMonth(experience.startDate)} - {experience.endDate ? formatMonth(experience.endDate) : "Present"}
+          </p>
+          <p className="mt-2 text-xs text-neutral-500" suppressHydrationWarning>
+            {formatDuration(experience.startDate, experience.endDate)}
           </p>
         </div>
 
@@ -52,17 +84,21 @@ export default function ExperienceCard({ experience, index }: ExperienceCardProp
               </div>
             </div>
           </div>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.28em] text-neutral-500">
-            Key achievements
-          </p>
-          <ul className="mt-4 space-y-3 text-sm leading-6 text-[color:var(--muted-foreground)]">
-            {experience.highlights.map((highlight) => (
-              <li key={highlight} className="flex gap-3">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--accent)]" />
-                <span>{highlight}</span>
-              </li>
-            ))}
-          </ul>
+          {experience.highlights.length > 0 && (
+            <>
+              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.28em] text-neutral-500">
+                Key achievements
+              </p>
+              <ul className="mt-4 space-y-3 text-sm leading-6 text-[color:var(--muted-foreground)]">
+                {experience.highlights.map((highlight) => (
+                  <li key={highlight} className="flex gap-3">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--accent)]" />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </div>
     </Card>

@@ -4,7 +4,9 @@ export const experience: ExperienceEntry[] = [
   {
     title: "Software Engineer",
     company: "WAMO LABS",
-    dateRange: "April 2025 - Present",
+    employmentType: "Full-time",
+    location: "Lahore, Pakistan · On-site",
+    startDate: "2025-04",
     summary:
       "Cut document review time from ~12 hours to under 1 hour with an AI/RAG pipeline and built fault-tolerant SQS messaging between microservices.",
     technologies: ["Python", "RAG", "LLM-as-a-Judge", "AWS SQS", "FastAPI", "Microservices"],
@@ -18,9 +20,12 @@ export const experience: ExperienceEntry[] = [
     ],
   },
   {
-    title: "Full Stack Engineer",
+    title: "Full Stack Software Engineer",
     company: "Techfy",
-    dateRange: "October 2023 - April 2025",
+    employmentType: "Full-time",
+    location: "Remote",
+    startDate: "2023-01",
+    endDate: "2025-04",
     summary:
       "Delivered a multi-tenant RBAC architecture and a production Next.js admin app with page loads up to 40% faster.",
     technologies: ["Django", "Next.js", "RBAC", "AWS EC2", "GitHub Actions", "CI/CD"],
@@ -30,5 +35,17 @@ export const experience: ExperienceEntry[] = [
       "Optimized Next.js application performance to handle large datasets, reducing page load times by up to 40% through improved data fetching, rendering strategies, and frontend optimizations.",
       "Implemented GitHub Actions workflows to automate build, validation, and deployment processes, streamlining CI/CD and improving release consistency.",
     ],
+  },
+  {
+    title: "Associate Software Engineer",
+    company: "Devsinc",
+    employmentType: "Contract",
+    location: "On-site",
+    startDate: "2021-07",
+    endDate: "2022-12",
+    summary:
+      "Built and maintained backend services and REST APIs with Django REST Framework.",
+    technologies: ["Python", "Django", "Django REST Framework", "REST APIs"],
+    highlights: [],
   },
 ];

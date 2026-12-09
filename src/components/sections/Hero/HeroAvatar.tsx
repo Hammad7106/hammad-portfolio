@@ -7,7 +7,7 @@ import Card from "@/components/ui/Card";
 import { profile } from "@/data/profile";
 import { PROFILE_IMAGE } from "@/utils/constants";
 
-const recentCompanies = ["WAMO LABS", "Techfy"];
+const recentCompanies = ["WAMO LABS", "Techfy", "Devsinc"];
 
 export default function HeroAvatar() {
   return (
@@ -33,7 +33,7 @@ export default function HeroAvatar() {
             Recent Experience
           </p>
           <p className="mt-3 text-base font-medium leading-7">
-            WAMO LABS Software Engineer · Techfy Full Stack Engineer
+            WAMO LABS Software Engineer · Techfy Full Stack Software Engineer · Devsinc Associate Software Engineer
           </p>
         </div>
 

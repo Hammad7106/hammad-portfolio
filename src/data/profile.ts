@@ -12,7 +12,7 @@ export const profile: ProfileData = {
   role: "Full Stack Software Engineer",
   tagline: SITE_TAGLINE,
   summary:
-    "Full Stack Engineer with 3+ years of experience designing, developing, and maintaining scalable backend applications and cloud-hosted systems. Experienced in optimizing application performance, implementing secure access control, and automating business workflows with a focus on maintainable code, system reliability, and production-ready solutions.",
+    "Full Stack Engineer with 5+ years of experience designing, developing, and maintaining scalable backend applications and cloud-hosted systems. Experienced in optimizing application performance, implementing secure access control, and automating business workflows with a focus on maintainable code, system reliability, and production-ready solutions.",
   coreStrengths: [
     "Full Stack Engineering",
     "Backend & APIs",

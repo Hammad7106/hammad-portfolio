@@ -3,7 +3,7 @@ import type { CareerHighlight } from "@/types";
 export const highlights: CareerHighlight[] = [
   {
     label: "Experience",
-    value: "3+ years",
+    value: "5+ years",
     description:
       "Designing, developing, and maintaining scalable backend applications and cloud-hosted systems.",
   },

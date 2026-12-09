@@ -25,7 +25,7 @@ const itemVariants = {
 
 export default function HeroSection() {
   const metrics = [
-    { value: "3+", label: "Years Experience" },
+    { value: "5+", label: "Years Experience" },
     { value: "12h → 1h", label: "Document Review Time" },
     { value: "40%", label: "Faster Page Loads" },
     { value: "100+", label: "Business Fields Automated" },

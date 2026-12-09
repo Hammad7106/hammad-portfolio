@@ -39,7 +39,7 @@ const impactBlocks = [
 export default function AboutSection() {
   const snapshot = [
     { label: "Based In", value: "Pakistan" },
-    { label: "Experience", value: "3+ years" },
+    { label: "Experience", value: "5+ years" },
     { label: "Focus", value: "Backend systems · AI/RAG pipelines · Full stack architecture" },
     { label: "Availability", value: "Remote · Global" },
     { label: "Email", value: profile.contact.email },

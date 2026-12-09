@@ -32,7 +32,12 @@ export interface ProfileData {
 export interface ExperienceEntry {
   title: string;
   company: string;
-  dateRange: string;
+  employmentType: string;
+  location: string;
+  /** Month the role started, as "YYYY-MM". */
+  startDate: string;
+  /** Month the role ended, as "YYYY-MM"; omit for a current role. */
+  endDate?: string;
   summary: string;
   technologies: string[];
   highlights: string[];
